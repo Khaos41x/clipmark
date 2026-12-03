@@ -21,3 +21,19 @@
 - Cadastro público: confirmação de email está ativa; SMTP padrão Supabase envia somente a membros da organização. Solicitada decisão do usuário sobre entrada imediata email/senha sem confirmação vs SMTP posterior. Não alterar essa opção antes da resposta.
 - Documentação concluída em outputs/clipmark-documentacao-academica.docx e .pdf: 8 páginas; todas inspecionadas via PNG. DER A3 paisagem para legibilidade, dicionário com 5 colunas exatas, SQL integral. Campos da capa provisórios autorizados. Native brModelo round-trip aprovado.
 - LibreOffice oficial instalado via winget para render_docx.py. Word COM ficou bloqueado e foi encerrado somente o processo criado por esta tarefa (13232). Não repetir esse caminho; renderizar via LibreOffice.
+
+## Extensão
+
+- WXT 0.21.5 e MV3 implementados sem workspaces: content script YouTube, service worker, side panel nativo HTML/TypeScript. Auth independente via storage adapter Chrome; nenhum segredo privado distribuído.
+- Typecheck e build da extensão passaram. Rodada ampliada: 12 verificações reais passaram, incluindo login, captura do vídeo/timestamp, nota recuperada por outro cliente, seek real, gravação com consentimento, interrupção ao desativar, exclusão do histórico preservando nota e logout.
+- Pacote em outputs/clipmark-extensao-chrome.zip e pasta outputs/clipmark-extensao-chrome/. Não publicar na Chrome Web Store. Painel testado como página da extensão; abertura nativa do side panel não automatizada.
+- Vitest configurado para src/**/*.test.ts, evitando coletar Playwright. 4 testes unitários passaram novamente.
+- Intelligence BYOK e importação de histórico adiados; não bloqueiam os marcos obrigatórios.
+
+## Encerramento de QA
+
+- As duas identidades de QA foram desativadas via banned_until; os vídeos/notas/histórico de teste foram removidos pelos fluxos autorizados de teste. Nenhuma conta real foi alterada.
+- Migration 202612020001 / initial registrada em supabase_migrations.schema_migrations, protegido por RLS. Metadado técnico externo ao domínio acadêmico.
+- Arquivos acadêmicos finais em outputs; 8 páginas inspecionadas. Arquivo nativo e SQL íntegros. A capa aguarda somente os dados acadêmicos que o usuário fornecerá depois.
+- Build/typecheck final do hub e typecheck da extensão passaram. Vitest 4/4. Playwright local 4/4. API produção 10/10. Navegador produção 8/8. Extensão real 12/12.
+- Limpeza dos arquivos/perfis temporários de QA em work/ foi rejeitada pela revisão automática ("blocked by policy"), inclusive a tentativa mais restrita de excluir somente os dois arquivos de fixture. Não tentar contornar. Permanecem ignorados pelo Git e vinculados somente às identidades QA já banidas; conteúdo de teste removido. Informar essa limitação ao usuário.

@@ -6,3 +6,5 @@ work/
 playwright-report/
 test-results/
 *.tsbuildinfo
+extension/.wxt/
+extension/.output/

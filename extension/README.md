@@ -1,0 +1,28 @@
+# Extensão ClipMark
+
+WXT + Manifest V3. Usa o mesmo Supabase do hub com autenticação independente. Não é publicada na Chrome Web Store.
+
+## Instalação local
+
+1. Extraia `clipmark-extensao-chrome.zip` em uma pasta permanente.
+2. Abra `chrome://extensions`, ative o modo do desenvolvedor e escolha “Carregar sem compactação”.
+3. Selecione a pasta que contém `manifest.json`.
+4. Abra um vídeo em `https://www.youtube.com/watch?v=...` e clique no ícone ClipMark para abrir o painel lateral.
+5. Entre com a mesma conta do hub. Escreva uma nota e pressione Ctrl+Enter. O instante é consultado diretamente no elemento de vídeo do YouTube.
+6. Clique no timestamp de uma nota para navegar ao momento. As anotações aparecem também no hub.
+
+Se a aba do YouTube já estava aberta ao instalar, recarregue-a para ativar o content script. A extensão suporta vídeos na página `watch`; Shorts e YouTube em outros domínios não são capturados nesta versão.
+
+## Privacidade
+
+O histórico automático começa desativado. O usuário pode ativá-lo em “Privacidade e histórico”. Quando ativo, salva o vídeo e a posição a cada 15 segundos de reprodução, exclusivamente no YouTube. A extensão não consulta outros sites, não importa o histórico geral do Chrome e não pede a permissão `history`.
+
+É possível interromper novos registros desativando a opção. “Excluir histórico da conta” pede confirmação e remove os registros de histórico também utilizados pelo hub, preservando vídeos e notas.
+
+Permissões: `storage` para sessão e preferência; `sidePanel` para o painel; acesso ao domínio exclusivo do Supabase para sincronização; content script somente em `https://www.youtube.com/*`. Não usa `tabs`, `history`, `scripting` ou acesso a todos os sites.
+
+Tokens de sessão ficam no armazenamento local da extensão; a senha não é persistida pela aplicação. Nenhuma chave privada de Supabase é distribuída. O content script não recebe tokens ou senhas por mensagens.
+
+## Build
+
+Na pasta `extension`, execute `npm ci --legacy-peer-deps`, `npm run typecheck` e `npm run build`. A saída fica em `.output/chrome-mv3`. Não é necessário npm workspaces.

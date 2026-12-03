@@ -2,6 +2,10 @@
 
 Keep what matters. Memória pessoal de vídeos e anotações por timestamp.
 
+Hub publicado: https://clipmark-e70.pages.dev
+
+Repositório privado: https://github.com/Khaos41x/clipmark
+
 ## Desenvolvimento
 
 Requer Node.js 22 e npm. Execute `npm ci --legacy-peer-deps`, copie `.env.example` para `.env.local`, informe a URL e a chave **publicável** do projeto Supabase exclusivo, e execute `npm run dev`.
@@ -43,4 +47,6 @@ O template e o processo documental do Excalidraw Cloud foram reutilizados sem co
 
 ## Estado e limites
 
-Consulte `PROGRESS.md` para o estado factual dos marcos. Extensão Chrome e Intelligence não fazem parte desta primeira entrega local; não há transcrição, embeddings, IA ou captura automática do histórico de navegação. Metadados YouTube dependem da disponibilidade de oEmbed. A biblioteca é carregada por usuário na sessão; paginação será necessária para bibliotecas muito grandes.
+Consulte `PROGRESS.md` para o estado factual dos marcos. A extensão Chrome está em `extension/` e seu pacote para instalação local em `outputs/clipmark-extensao-chrome.zip`; veja `extension/README.md`. Não há transcrição, embeddings ou IA nesta versão. Intelligence BYOK e importação do histórico foram adiados para preservar a entrega principal. Metadados YouTube dependem da disponibilidade de oEmbed. A biblioteca é carregada por usuário na sessão; paginação será necessária para bibliotecas muito grandes.
+
+A publicação inicial foi realizada por Cloudflare Pages Direct Upload; novos commits no GitHub não fazem deploy automático. Para atualizar, execute o build com as variáveis publicáveis e envie `dist/` ao projeto Pages exclusivo.

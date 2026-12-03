@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03T03:05:42.296Z",
+  "method": "Chromium persistente com extensão real carregada, YouTube e Supabase reais. Painel testado como página da extensão; abertura visual da barra lateral nativa não automatizada.",
+  "checks": [
+    "Service worker Manifest V3 iniciou no Chromium",
+    "Login independente da extensão com Supabase Auth real",
+    "Content script identifica vídeo real do YouTube e fornece timestamp",
+    "Histórico automático desativado por padrão",
+    "Ctrl+Enter salva anotação e lista nota real sincronizada",
+    "Anotação da extensão recuperada em cliente independente do mesmo banco",
+    "Clique em timestamp altera a posição real do vídeo do YouTube",
+    "Com consentimento, reprodução do YouTube gera histórico real",
+    "Consentimento explícito pode ser ativado e desativado",
+    "Desativação interrompe gravações durante reprodução",
+    "Exclusão consentida remove histórico real preservando a nota",
+    "Logout independente remove acesso ao painel privado"
+  ]
+}
