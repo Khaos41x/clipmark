@@ -51,6 +51,10 @@ for(const name of names){
 }
 await mkdir('docs/modelo',{recursive:true});
 await writeFile('docs/modelo/catalogo-local.json',JSON.stringify({source:{environment:'PostgreSQL WASM PGlite local; não comprova produção'},tables},null,2));
+const signatureSQL=`select md5(string_agg(t.table_name||'.'||t.column_name||':'||t.udt_name||':'||t.is_nullable, '|' order by t.table_name,t.ordinal_position)) as assinatura, count(*) as colunas from information_schema.columns t where t.table_schema='public' and t.table_name in ('perfis','colecoes','videos','historico','anotacoes')`;
+const signature=(await db.query(signatureSQL)).rows[0];
+await writeFile('docs/modelo/assinatura.json',JSON.stringify(signature,null,2));
+console.log('Assinatura estrutural:',JSON.stringify(signature));
 await mkdir('outputs',{recursive:true});
 await writeFile('outputs/testes-banco.json',JSON.stringify({date:new Date().toISOString(),environment:'PGlite PostgreSQL local com Auth simulado; produção pendente',checks},null,2));
 console.log(`${checks.length} verificações passaram. Catálogo exportado.`);

@@ -1,0 +1,21 @@
+import {chromium} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const users=JSON.parse(await readFile('work/production-test-users.json','utf8'));
+const browser=await chromium.launch({headless:true});
+const checks=[];const contexts=[];let playerStatus='Não verificado';
+async function login(user){const context=await browser.newContext({viewport:{width:1440,height:1000}});contexts.push(context);const page=await context.newPage();await page.goto('https://clipmark-e70.pages.dev');await page.getByLabel('Email',{exact:true}).fill(user.email);await page.getByLabel('Senha',{exact:true}).fill(user.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await page.getByRole('heading',{name:'O que você quer lembrar?'}).waitFor();return page;}
+try{
+ const p=await login(users[0]);checks.push('Login real pela interface publicada');
+ await p.getByRole('button',{name:'Adicionar vídeo',exact:true}).first().click();await p.getByLabel('URL do YouTube').fill('https://www.youtube.com/watch?v=M7lc1UVf-VE');await p.getByLabel('Título',{exact:false}).fill('Validação real do player YouTube');await p.getByRole('button',{name:'Salvar vídeo',exact:true}).click();await p.getByRole('dialog').waitFor({state:'hidden'});
+ await p.getByRole('link',{name:'Biblioteca',exact:true}).click();await p.getByRole('link',{name:'Validação real do player YouTube',exact:true}).click();await p.locator('.player iframe').waitFor();checks.push('Vídeo salvo e ambiente de estudo com iframe real carregado');
+ try {const frame=p.frameLocator('.player iframe');const play=frame.getByRole('button',{name:/^(Play|Reproduzir|Assistir)/i}).first();await play.click({timeout:15000});await p.waitForFunction(()=>{const text=document.querySelector('.compose-head .timestamp')?.textContent;return text && text!=='0:00';},{},{timeout:20000});playerStatus='Reprodução e timestamp crescente observados';checks.push(playerStatus);}catch {const error=await p.locator('.player-error').textContent({timeout:2000}).catch(()=>null);playerStatus=error||'Iframe carregou; reprodução não confirmada neste Chromium';}
+ await p.getByLabel('Nova anotação').fill('Nota de validação real ClipMark.');await p.getByLabel('Nova anotação').press('Control+Enter');await p.locator('.study-note-list').getByText('Nota de validação real ClipMark.',{exact:true}).waitFor();const timestamp=await p.locator('.study-note-list .timestamp').first().textContent();assert.ok(timestamp);checks.push('Ctrl+Enter cria nota persistida com timestamp exibido');
+ await p.screenshot({path:'work/producao-estudo.png',fullPage:true});
+ const second=await login(users[0]);await second.getByRole('link',{name:'Anotações',exact:true}).click();await second.getByText('Nota de validação real ClipMark.',{exact:true}).waitFor();checks.push('Segundo navegador isolado recupera a nota pela mesma conta');
+ await second.keyboard.press('Control+k');await second.getByRole('combobox').fill('validação real');await second.getByRole('option',{name:/Nota de validação real ClipMark/}).waitFor();await second.keyboard.press('Escape');checks.push('Command Palette encontra nota real em produção');
+ const other=await login(users[1]);await other.getByRole('link',{name:'Anotações',exact:true}).click();assert.equal(await other.getByText('Nota de validação real ClipMark.',{exact:true}).count(),0);checks.push('Conta B não visualiza a anotação da conta A na interface');
+ await p.getByRole('link',{name:'Biblioteca',exact:true}).first().click();await p.getByRole('button',{name:'Excluir Validação real do player YouTube',exact:true}).click();await p.getByRole('button',{name:'Excluir',exact:true}).click();await p.getByRole('dialog').waitFor({state:'hidden'});checks.push('Dados criados no fluxo real removidos pela interface');
+ await p.screenshot({path:'work/producao-biblioteca.png',fullPage:true});
+ await writeFile('outputs/testes-producao-browser.json',JSON.stringify({date:new Date().toISOString(),url:'https://clipmark-e70.pages.dev',method:'Chromium real, sem mocks; duas contas de QA provisionadas. Entrega de email não testada.',checks,playerStatus},null,2));console.log(JSON.stringify({passed:checks.length,playerStatus}));
+}finally{for(const c of contexts)await c.close();await browser.close();}

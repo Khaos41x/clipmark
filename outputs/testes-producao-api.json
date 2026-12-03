@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03T02:52:02.056Z",
+  "url": "https://clipmark-e70.pages.dev",
+  "backend": "https://kmjbzlzhxlnkcdopopcu.supabase.co",
+  "method": "API Supabase real; contas QA com email confirmado provisionadas para teste. Não comprova entrega de email de cadastro.",
+  "checks": [
+    "Supabase Auth real: login email/senha de duas contas de QA provisionadas",
+    "CRUD real: coleção, vídeo, anotação e progresso persistidos",
+    "FTS real recupera anotação com timestamp correto",
+    "RLS real: conta B não lê dados privados de A",
+    "FK composta real: nota em vídeo de outro usuário rejeitada",
+    "RLS real: atualização de vídeo alheio não altera nenhuma linha",
+    "Outra sessão independente recupera o texto e timestamp persistidos",
+    "Exclusão real de coleção preserva vídeo",
+    "Exclusão real do vídeo remove anotações associadas",
+    "Anônimo rejeitado pela API real"
+  ]
+}

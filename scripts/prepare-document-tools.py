@@ -36,7 +36,8 @@ s=s[:a]+'''    if(target.equals("auth.users")){pa=new Point(cp[0]+300,cp[1]);pb=
     else if(table.equals("anotacoes") && target.equals("videos")){pa=new Point(cp[0],cp[1]+190);pb=new Point(pp[0]+pp[2],pp[1]+190);}
     else {pa=new Point(cp[0],cp[1]+70);pb=new Point(pp[0]+pp[2],pp[1]+70);}
 ''' +s[b:]
-(ROOT/'scripts/BrModeloGenerate.java').write_text(s,encoding='utf-8')
+if not (ROOT/'scripts/BrModeloGenerate.java').exists():
+ (ROOT/'scripts/BrModeloGenerate.java').write_text(s,encoding='utf-8')
 s=(OLD/'scripts/brmodelo_generate.py').read_text(encoding='utf-8')
 s=s.replace("{'perfis','pastas','quadros','arquivos_quadro'}","{'perfis','colecoes','videos','historico','anotacoes'}").replace("['perfis','pastas','quadros','arquivos_quadro']","['perfis','colecoes','videos','historico','anotacoes']")
 (ROOT/'scripts/brmodelo_generate.py').write_text(s,encoding='utf-8')

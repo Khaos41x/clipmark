@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T02:31:46.221Z",
+  "date": "2026-12-03T02:56:51.740Z",
   "environment": "PGlite PostgreSQL local com Auth simulado; produção pendente",
   "checks": [
     "FTS retorna vídeo e nota reais",

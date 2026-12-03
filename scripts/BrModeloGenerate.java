@@ -90,8 +90,16 @@ public class BrModeloGenerate {
     else if(table.equals("historico") && target.equals("videos")){pa=new Point(cp[0]+360,cp[1]);pb=new Point(pp[0]+360,parent.getTopHeight());}
     else if(table.equals("anotacoes") && target.equals("videos")){pa=new Point(cp[0],cp[1]+190);pb=new Point(pp[0]+pp[2],pp[1]+190);}
     else {pa=new Point(cp[0],cp[1]+70);pb=new Point(pp[0]+pp[2],pp[1]+70);}
-    line.Inicie(0,pa,pb);
+    Point[] route;
+    if(table.equals("anotacoes") && target.equals("perfis")) route=new Point[]{new Point(1900,160),new Point(1900,130),new Point(710,130),new Point(710,460),new Point(665,460)};
+    else if(table.equals("videos") && target.equals("perfis")) route=new Point[]{new Point(830,350),new Point(740,350),new Point(740,520),new Point(665,520)};
+    else if(table.equals("videos") && target.equals("colecoes")) route=new Point[]{new Point(830,550),new Point(780,550),new Point(780,860),new Point(665,860)};
+    else if(table.equals("historico") && target.equals("perfis")) route=new Point[]{new Point(830,1000),new Point(710,1000),new Point(710,565),new Point(665,565)};
+    else route=new Point[]{pa,pb};
+    line.setInteligente(false);
+    line.Inicie(route.length-2,route[0],route[route.length-1]);
     line.getPontaA().LigarA(child);line.getPontaB().LigarA(parent);
+    for(int i=0;i<route.length;i++)line.getPontos().get(i).setCentro(route[i]);
     line.OrganizeLinha();line.reSetBounds();line.PrepareCardinalidade();
     line.getCardA().setCard(r[8].equals("true")?1:3);line.getCardB().setCard(r[7].equals("true")?1:0);
     line.getCardA().setPapel("");line.getCardB().setPapel("");

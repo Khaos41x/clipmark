@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03T02:53:08.363Z",
+  "url": "https://clipmark-e70.pages.dev",
+  "method": "Chromium real, sem mocks; duas contas de QA provisionadas. Entrega de email não testada.",
+  "checks": [
+    "Login real pela interface publicada",
+    "Vídeo salvo e ambiente de estudo com iframe real carregado",
+    "Reprodução e timestamp crescente observados",
+    "Ctrl+Enter cria nota persistida com timestamp exibido",
+    "Segundo navegador isolado recupera a nota pela mesma conta",
+    "Command Palette encontra nota real em produção",
+    "Conta B não visualiza a anotação da conta A na interface",
+    "Dados criados no fluxo real removidos pela interface"
+  ],
+  "playerStatus": "Reprodução e timestamp crescente observados"
+}

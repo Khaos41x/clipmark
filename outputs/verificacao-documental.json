@@ -1,0 +1,10 @@
+{
+  "paginas": 8,
+  "der": "A3 paisagem",
+  "texto_selecionavel": true,
+  "inspecao_visual": "Todas as 8 páginas inspecionadas após render_docx.py; tabelas inteiras, identificadores preservados, sem página vazia",
+  "assinatura_local_e_producao": "11cc610e243dcd8854491d2cf5fb8005",
+  "colunas_dominio": 32,
+  "fks": 8,
+  "rls": "Ativo nas cinco tabelas; verificado no Supabase"
+}

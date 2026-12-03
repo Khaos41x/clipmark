@@ -1,0 +1,9 @@
+brModelo oficial 3.3.2 — round-trip pelo Diagrama.LoadFromFile aprovado.
+Tabelas representadas: 6 (inclui auth.users externo).
+Colunas: 33. FKs: 8.
+Nomes/tipos/nulabilidade e colunas de PK/UNIQUE/FK comparados após reabertura com o catálogo.
+PNG de alta resolução (escala 2), renderizado pelo próprio brModelo.
+Catálogo: C:/Users/2ln0g0tt7bkehifl/Documents/Codex/2026-12-02/clipmark-miss-o-de-desenvolvimento-desenvolva/docs/modelo/catalogo-local.json
+SHA-256 catálogo: 6f72b2770723b359e35f2d767fdb3f9169e475f2c8f73fed710e10b6b15baf35
+JAR oficial: https://brmodelo.com/brModelo.jar
+SHA-256 JAR: 2d225ea142395c803b71dd1ef1be63ec48b75029e1bc464cd9074a9112b39954

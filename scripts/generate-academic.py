@@ -16,7 +16,7 @@ doc=Document(ROOT/'work/modelo-professor.docx')
 for child in list(doc.element.body):
  if child.tag!=qn('w:sectPr'):doc.element.body.remove(child)
 def setup(s,land=False):
- s.page_width=Cm(29.7 if land else 21);s.page_height=Cm(21 if land else 29.7)
+ s.page_width=Cm(42 if land else 21);s.page_height=Cm(29.7)
  s.left_margin=s.right_margin=Cm(2.0 if land else 2.54);s.top_margin=s.bottom_margin=Cm(2.0 if land else 2.54)
  s.footer_distance=Cm(1.1);s.footer.is_linked_to_previous=False
  for old in list(s.header.paragraphs):old.text=''
@@ -68,16 +68,17 @@ rules=[
 for i,text in enumerate(rules,1):p(f'{i}. {text}',10.5,after=6)
 s=doc.add_section(WD_SECTION_START.NEW_PAGE);setup(s,True)
 heading('Diagrama Entidade Relacionamento de Nível Lógico')
-doc.add_picture(str(ROOT/'outputs/der-logico.png'),width=Cm(25.7))
-p('Diagrama gerado, salvo e reaberto pelo brModelo oficial. Cinco entidades de domínio e auth.users como identidade externa. Os detalhes das restrições estão no dicionário e no SQL integral.',9)
+doc.add_picture(str(ROOT/'outputs/der-logico.png'),width=Cm(38))
+p('Diagrama gerado, salvo e reaberto pelo brModelo oficial. Página A3 em paisagem para preservar a legibilidade. Cinco entidades de domínio e auth.users como identidade externa. Detalhes das restrições no dicionário e no SQL integral.',9)
 s=doc.add_section(WD_SECTION_START.NEW_PAGE);setup(s)
 heading('Dicionário de Dados')
 p('Tipos, nulabilidade e chaves derivados do catálogo da migration executada em PostgreSQL local (PGlite). PK significa chave primária; FK, chave estrangeira. O schema auth é gerenciado pelo Supabase e não é recriado pelo SQL da aplicação.',10)
 notes={'id':'Identificador único UUID.','nome':'Nome obrigatório, de 1 a 100 caracteres após aparar espaços.','proprietario_id':'Perfil dono do registro. Integra FKs compostas onde aplicável.','criado_em':'Data de criação, padrão now().','youtube_id':'ID YouTube válido de 11 caracteres; único por proprietário.','titulo':'Título obrigatório, de 1 a 300 caracteres.','autor':'Autor disponível; padrão vazio; até 300 caracteres.','descricao':'Descrição disponível ou cadastrada; até 10.000 caracteres.','colecao_id':'Coleção opcional do mesmo proprietário. Excluir coleção limpa somente este vínculo.','favorito':'Marca pessoal de favorito; padrão false.','duracao_segundos':'Duração não negativa; nula até informada pelo player.','busca':'Vetor gerado em português e indexado por GIN para pesquisa.','video_id':'Vídeo do mesmo proprietário, validado por FK composta.','posicao_segundos':'Última posição inteira não negativa; padrão zero.','assistido_em':'Data da última reprodução registrada.','segundo':'Timestamp inteiro não negativo associado à anotação.','conteudo':'Texto obrigatório, de 1 a 20.000 caracteres.','atualizado_em':'Data atualizada automaticamente a cada alteração da anotação.'}
 def dictionary(t):
- x=p(t['name'].upper(),11,True,after=4);x.paragraph_format.keep_with_next=True
+ x=p(t['name'].upper(),11,True,after=4);x.paragraph_format.keep_with_next=True;x.paragraph_format.space_before=Pt(10)
  tab=doc.add_table(rows=1,cols=5);tab.autofit=False
- widths=[3.3,2.0,.9,4.0,5.72]
+ widths=[3.3,2.6,1.2,4.0,4.82]
+ for column,width in zip(tab.columns,widths):column.width=Cm(width)
  for c,h in zip(tab.rows[0].cells,['Coluna','Tipo','Nulo','Links para','Comentários']):c.text=h
  for c in t['columns']:
   pk=any(k['type']=='p' and c['name'] in k['columns'] for k in t['constraints'])
@@ -105,12 +106,12 @@ def dictionary(t):
    cell._tc.get_or_add_tcPr().append(borders)
    if ri==0:
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E4E4E4');cell._tc.get_or_add_tcPr().append(sh)
- p('',after=7)
+ tab.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
 by={t['name']:t for t in cat['tables']}
 dictionary(by['perfis']);dictionary(by['colecoes'])
 doc.add_page_break();dictionary(by['videos'])
 doc.add_page_break();dictionary(by['historico']);dictionary(by['anotacoes'])
-doc.add_page_break();heading('Modelo Físico')
+heading('Modelo Físico');doc.paragraphs[-1].paragraph_format.page_break_before=True
 p('SQL integral executável em um projeto Supabase PostgreSQL novo. Inclui tabelas, restrições, índices, triggers, pesquisa e RLS. O schema auth e os papéis anon e authenticated são fornecidos pelo Supabase. A execução de validação local simula apenas essa infraestrutura externa.',10)
 sql=(ROOT/'supabase/migrations/202612020001_initial.sql').read_text(encoding='utf-8')
 shutil.copyfile(ROOT/'supabase/migrations/202612020001_initial.sql',ROOT/'outputs/modelo-fisico-completo.sql')

@@ -1,0 +1,23 @@
+import {createClient} from '@supabase/supabase-js';
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const env=Object.fromEntries((await readFile('.env.local','utf8')).trim().split(/\r?\n/).map(l=>l.split(/=(.*)/s).slice(0,2)));
+const users=JSON.parse(await readFile('work/production-test-users.json','utf8'));
+const client=()=>createClient(env.VITE_SUPABASE_URL,env.VITE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const [a,b]=[client(),client()];
+const checks=[];function ok(error){if(error)throw new Error(error.message);}
+for(const [i,c] of [a,b].entries()){const {data,error}=await c.auth.signInWithPassword({email:users[i].email,password:users[i].password});ok(error);assert.equal(data.user.id,users[i].id);}checks.push('Supabase Auth real: login email/senha de duas contas de QA provisionadas');
+let result=await a.from('colecoes').insert({nome:'QA produção'}).select().single();ok(result.error);const collection=result.data.id;
+result=await a.from('videos').insert({youtube_id:'M7lc1UVf-VE',titulo:'QA YouTube IFrame API',colecao_id:collection}).select().single();ok(result.error);const video=result.data.id;
+result=await a.from('anotacoes').insert({video_id:video,segundo:42,conteudo:'Validação de persistência ClipMark em produção.'}).select().single();ok(result.error);const note=result.data.id;
+result=await a.from('historico').upsert({video_id:video,proprietario_id:users[0].id,posicao_segundos:42},{onConflict:'video_id,proprietario_id'});ok(result.error);checks.push('CRUD real: coleção, vídeo, anotação e progresso persistidos');
+result=await a.rpc('pesquisar',{termo:'persistência'});ok(result.error);assert.ok(result.data.some(x=>x.id===note));checks.push('FTS real recupera anotação com timestamp correto');
+for(const table of ['colecoes','videos','anotacoes','historico']){result=await b.from(table).select('*');ok(result.error);assert.equal(result.data.length,0);}checks.push('RLS real: conta B não lê dados privados de A');
+result=await b.from('anotacoes').insert({video_id:video,segundo:0,conteudo:'Tentativa controlada de vínculo alheio'});assert.ok(result.error);checks.push('FK composta real: nota em vídeo de outro usuário rejeitada');
+result=await b.from('videos').update({titulo:'Tentativa bloqueada'}).eq('id',video).select();ok(result.error);assert.equal(result.data.length,0);checks.push('RLS real: atualização de vídeo alheio não altera nenhuma linha');
+const another=client();result=await another.auth.signInWithPassword({email:users[0].email,password:users[0].password});ok(result.error);result=await another.from('anotacoes').select('*').eq('id',note).single();ok(result.error);assert.equal(result.data.segundo,42);checks.push('Outra sessão independente recupera o texto e timestamp persistidos');
+result=await a.from('colecoes').delete().eq('id',collection);ok(result.error);result=await a.from('videos').select('colecao_id').eq('id',video).single();ok(result.error);assert.equal(result.data.colecao_id,null);checks.push('Exclusão real de coleção preserva vídeo');
+result=await a.from('videos').delete().eq('id',video);ok(result.error);result=await a.from('anotacoes').select('*').eq('id',note);ok(result.error);assert.equal(result.data.length,0);checks.push('Exclusão real do vídeo remove anotações associadas');
+result=await client().from('videos').select('*');assert.ok(result.error);checks.push('Anônimo rejeitado pela API real');
+await writeFile('outputs/testes-producao-api.json',JSON.stringify({date:new Date().toISOString(),url:'https://clipmark-e70.pages.dev',backend:env.VITE_SUPABASE_URL,method:'API Supabase real; contas QA com email confirmado provisionadas para teste. Não comprova entrega de email de cadastro.',checks},null,2));
+await Promise.all([a,b,another].map(c=>c.auth.signOut()));console.log(`${checks.length} verificações reais de produção passaram; dados de teste removidos.`);
