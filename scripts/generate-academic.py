@@ -62,7 +62,7 @@ rules=[
 'Cada anotação possui texto obrigatório de até 20.000 caracteres e timestamp inteiro não negativo. O timestamp vem do player ou de edição explícita do usuário.',
 'Excluir uma coleção preserva os vídeos, removendo seu vínculo com ela. Excluir um vídeo remove suas anotações e seu histórico. Excluir a identidade remove os dados do perfil.',
 'Vídeos e anotações podem ser favoritos. A pesquisa utiliza índices textuais sobre títulos, autores, descrições e notas; coleções podem ser localizadas por nome.',
-'O histórico do hub registra progresso de reprodução. O histórico automático de navegação na extensão, quando implementado, dependerá de consentimento explícito e ficará restrito ao YouTube.',
+'O histórico do hub registra progresso. Na extensão, o histórico automático já está implementado, inicia desativado e exige consentimento explícito. É restrito ao YouTube e permite desativação e exclusão.',
 'Vídeos com incorporação bloqueada podem ser abertos no YouTube. O sistema não inventa transcrições, fontes ou timestamps.'
 ]
 for i,text in enumerate(rules,1):p(f'{i}. {text}',10.5,after=6)

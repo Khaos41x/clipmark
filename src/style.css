@@ -8,3 +8,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 @media(max-width:700px){.collection-heading{padding:18px 0 5px;justify-content:center}.collection-heading>a,.collection-links,.account{display:none}.sidebar-hint{display:none}}
+
+.auth-inner>.google-login{width:100%;margin:8px 0 22px}

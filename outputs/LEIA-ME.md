@@ -18,7 +18,7 @@ Entre na conta, adicione uma URL YouTube e abra o vídeo na biblioteca. Registre
 
 Os dados ficam na conta Supabase, protegidos por RLS. Outra sessão da mesma conta recupera vídeos, notas e progresso. Vídeos com incorporação bloqueada têm link de abertura no YouTube.
 
-Cadastro público: a confirmação de email permanece ativa. O serviço de email padrão do Supabase envia somente para membros da organização; cadastro de terceiros exige SMTP próprio ou autorização para entrada imediata sem confirmação de email. Essa decisão foi solicitada ao responsável e ainda está pendente. Referência: https://supabase.com/docs/guides/auth/auth-smtp
+Entrada pública: escolha “Continuar com Google”, sem depender de SMTP. A confirmação de email permanece ativa para email/senha; o envio público de confirmação por esse método continua dependendo de SMTP próprio. Google OAuth está em produção e solicita somente identificação, email e perfil. Política: https://clipmark-e70.pages.dev/privacidade.html.
 
 ## Extensão Chrome
 

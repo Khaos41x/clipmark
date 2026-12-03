@@ -37,3 +37,14 @@
 - Arquivos acadêmicos finais em outputs; 8 páginas inspecionadas. Arquivo nativo e SQL íntegros. A capa aguarda somente os dados acadêmicos que o usuário fornecerá depois.
 - Build/typecheck final do hub e typecheck da extensão passaram. Vitest 4/4. Playwright local 4/4. API produção 10/10. Navegador produção 8/8. Extensão real 12/12.
 - Limpeza dos arquivos/perfis temporários de QA em work/ foi rejeitada pela revisão automática ("blocked by policy"), inclusive a tentativa mais restrita de excluir somente os dois arquivos de fixture. Não tentar contornar. Permanecem ignorados pelo Git e vinculados somente às identidades QA já banidas; conteúdo de teste removido. Informar essa limitação ao usuário.
+
+## Correção final — 03/12/2026
+
+- Hub e extensão 0.1.1: Google OAuth com PKCE, cancelamento tratado, callback exato validado. Extensão acrescenta somente identity e chave pública para ID estável edfkhdiinlhnbfikhdkidkbkcdalcjbf. Sem dependências adicionais ou refatoração.
+- Google Cloud exclusivo clipmark-auth-202612, cliente web ClipMark Supabase. Consentimento External / In production. Usuário autorizou expressamente o aceite da Google API Services User Data Policy. Callback Supabase registrado; segredo somente no provedor Supabase. Confirmação de email permanece ativa. Google não depende de SMTP.
+- Callback exato da extensão autorizado no Supabase. Site URL e redirects existentes preservados. Política pública em /privacidade.html, necessária para publicação do OAuth.
+- Cloudflare Pages confirmou publicação do novo build. Google real no hub: login, callback PKCE, sessão autenticada e persistência após reload aprovados. Relatório em outputs/testes-oauth-producao.json.
+- Typecheck/build dos dois projetos aprovados; Vitest 6/6; Playwright OAuth hub 3/3; Chromium com extensão real e respostas OAuth controladas 5/5. Esses testes controlados não comprovam login pessoal Google na extensão.
+- Regra de negócio 8 atualizada para histórico automático já implementado, opcional, com consentimento, restrito ao YouTube e com desativação/exclusão. DOCX e PDF finais em oito páginas renderizadas e inspecionadas. Capa provisória, tabelas, DER nativo e SQL preservados; SQL idêntico à migration. Relatório verificacao-documental-final.json.
+- Instalação automatizada da extensão no Chrome foi bloqueada pela política de URL do navegador. Não contornar. Solicitado ao usuário somente carregar o pacote pronto e realizar login pessoal para concluir a validação real.
+- Nenhuma exclusão dos temporários foi tentada nesta correção. BYOK e importação de histórico permanecem fora do escopo obrigatório.

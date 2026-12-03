@@ -16,7 +16,7 @@ Não coloque `service_role`, senha do banco ou chaves privadas em variáveis `VI
 
 ## Utilização
 
-1. Cadastre e confirme seu email; entre na conta.
+1. Escolha “Continuar com Google” para entrar sem depender de SMTP, ou use uma conta por email já confirmada. A confirmação de email permanece ativa.
 2. Em “Adicionar vídeo”, cole uma URL YouTube. Se os metadados não estiverem disponíveis, informe o título.
 3. Abra o vídeo na biblioteca. Escreva no painel lateral e pressione Ctrl+Enter para registrar o momento atual.
 4. Clique no timestamp de uma nota para recuperar o momento. Exporte as notas em Markdown com links para as fontes.
@@ -34,6 +34,10 @@ O histórico do hub registra a última posição por vídeo. “Limpar históric
 - `npm run test:e2e`: Chromium com API e player controlados exclusivamente no teste. Não comprova Supabase ou YouTube em produção.
 
 Os relatórios em `outputs/` distinguem testes locais de validação de produção. Não há conteúdo de demonstração embutido no aplicativo.
+
+Google OAuth usa PKCE no hub e na extensão. O cliente web está no projeto Google Cloud exclusivo `clipmark-auth-202612`, em produção, com callback `https://kmjbzlzhxlnkcdopopcu.supabase.co/auth/v1/callback`. ID e segredo ficam na configuração do provedor Google do Supabase; o segredo nunca é enviado ao frontend. A extensão usa o callback exato `https://edfkhdiinlhnbfikhdkidkbkcdalcjbf.chromiumapp.org/oauth`, autorizado no Supabase. A chave pública do manifesto mantém esse ID estável. Preserve-a ao recompilar.
+
+Testes direcionados: `npx playwright test tests/oauth.spec.ts` e `node scripts/check-extension-oauth.mjs` verificam PKCE, sessão, cancelamento e rejeição de callbacks incorretos com respostas controladas. O relatório de produção distingue os acessos reais ao Google. Política pública: https://clipmark-e70.pages.dev/privacidade.html.
 
 ## Documentação acadêmica
 

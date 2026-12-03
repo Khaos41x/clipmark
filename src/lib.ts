@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 export const configured = !!(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL || 'https://unconfigured.supabase.co', import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'unconfigured');
+export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL || 'https://unconfigured.supabase.co', import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'unconfigured', {auth:{flowType:'pkce'}});
 export type Video = {id:string;youtube_id:string;titulo:string;autor:string;descricao:string;colecao_id:string|null;favorito:boolean;duracao_segundos:number|null;criado_em:string};
 export type Note = {id:string;video_id:string;segundo:number;conteudo:string;favorito:boolean;criado_em:string};
 export type Collection = {id:string;nome:string};

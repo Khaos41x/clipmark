@@ -1,0 +1,23 @@
+{
+  "data": "2026-12-03",
+  "hub": {
+    "ambiente": "https://clipmark-e70.pages.dev",
+    "metodo": "Google e Supabase reais, navegador integrado; sem mocks",
+    "verificacoes": [
+      "Google Cloud exclusivo clipmark-auth-202612 com audiência External e status In production",
+      "Provedor Google ENABLED no Supabase; Confirm email permanece ativo",
+      "Botão publicado abre seleção real de conta Google",
+      "Consentimento solicita somente nome, imagem de perfil e email",
+      "Callback PKCE retorna ao hub e abre espaço autenticado",
+      "Código temporário removido da URL pelo SDK",
+      "Recarregar o hub preserva a sessão e acesso ao espaço"
+    ],
+    "resultado": "7 verificações aprovadas"
+  },
+  "extensao": {
+    "resultado": "Teste real aguardando instalação pelo usuário após bloqueio de chrome://extensions pela política do navegador",
+    "testes_controlados": "5 aprovados; ver testes-oauth-extensao.json; não substituem login real"
+  },
+  "publicacao": "Cloudflare Pages confirmou Success após Direct Upload do build 0.1.1, incluindo privacidade.html",
+  "segredos": "Segredo OAuth mantido apenas na configuração do provedor no Supabase; ausente dos pacotes e do Git"
+}

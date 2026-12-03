@@ -1,6 +1,7 @@
 import {defineBackground} from 'wxt/utils/define-background';
 import {browser} from 'wxt/browser';
 import {backend,saveVideo,type CurrentVideo} from '../lib/backend';
+import {oauthCode} from '../lib/oauth-callback';
 export default defineBackground(()=>{
  browser.sidePanel.setPanelBehavior({openPanelOnActionClick:true}).catch(()=>{});
  // Content scripts never receive Auth tokens or passwords.
@@ -13,6 +14,7 @@ export default defineBackground(()=>{
    switch(message?.type){
     case 'session':{const {data}=await c.auth.getSession();return {email:data.session?.user.email||null,autoHistory:!!(await browser.storage.local.get('autoHistory')).autoHistory};}
     case 'login':{const {error}=await c.auth.signInWithPassword({email:String(message.email),password:String(message.password)});if(error)throw error;return {ok:true};}
+    case 'google':{const redirect=browser.identity.getRedirectURL('oauth');const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect,skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}});if(error)throw error;if(!data.url)throw new Error('Não foi possível iniciar o login com Google.');let response:string|undefined;try{response=await browser.identity.launchWebAuthFlow({url:data.url,interactive:true});}catch{throw new Error('Login com Google cancelado ou indisponível. Tente novamente.');}if(!response)throw new Error('Login com Google cancelado.');const result=await c.auth.exchangeCodeForSession(oauthCode(response,redirect));if(result.error)throw result.error;if(!result.data.session)throw new Error('Não foi possível abrir sua sessão.');return {ok:true};}
     case 'logout':{const {error}=await c.auth.signOut();if(error)throw error;return {ok:true};}
     case 'consent':{await browser.storage.local.set({autoHistory:message.enabled===true});return {ok:true};}
     case 'clearHistory':{const {data}=await c.auth.getUser();if(!data.user)throw new Error('Entre na conta.');const {error}=await c.from('historico').delete().eq('proprietario_id',data.user.id);if(error)throw error;return {ok:true};}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03T17:00:54.908Z",
+  "method": "Extensão real no Chromium; Google e resposta Supabase controlados exclusivamente neste teste. Não comprova autenticação pessoal Google.",
+  "checks": [
+    "ID estável e permissão identity presentes no pacote",
+    "Botão do painel executa fluxo Google PKCE e persiste sessão no service worker",
+    "Sessão da extensão é recuperada após reabrir o painel",
+    "Cancelamento permite tentar novamente sem abrir sessão",
+    "Callback de outra origem rejeitado antes da troca por tokens"
+  ]
+}
