@@ -1,0 +1,5 @@
+import { describe,it,expect } from 'vitest';
+import { youtubeId,time,markdown } from './lib';
+describe('YouTube URL',()=>{it('aceita watch, shorts, live e youtu.be',()=>{for(const url of ['https://youtu.be/dQw4w9WgXcQ?t=4','https://www.youtube.com/watch?v=dQw4w9WgXcQ','https://youtube.com/shorts/dQw4w9WgXcQ','https://youtube.com/live/dQw4w9WgXcQ'])expect(youtubeId(url)).toBe('dQw4w9WgXcQ');});it('rejeita domínios falsos e ids inválidos',()=>{for(const url of ['https://youtube.com.evil.test/watch?v=dQw4w9WgXcQ','javascript:alert(1)','https://youtu.be/abc','texto'])expect(youtubeId(url)).toBeNull();});});
+it('formata timestamps sem truncar horas',()=>{expect(time(42)).toBe('0:42');expect(time(3661)).toBe('1:01:01');expect(time(-3)).toBe('0:00');});
+it('exporta fonte e timestamp exatos',()=>{const result=markdown([{id:'a',video_id:'v',segundo:42,conteudo:'Ideia real',favorito:false,criado_em:''}],[{id:'v',youtube_id:'dQw4w9WgXcQ',titulo:'Título',autor:'',descricao:'',colecao_id:null,favorito:false,duracao_segundos:null,criado_em:''}]);expect(result).toContain('Ideia real');expect(result).toContain('watch?v=dQw4w9WgXcQ&t=42s');});

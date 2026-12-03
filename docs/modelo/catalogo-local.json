@@ -1,0 +1,557 @@
+{
+  "source": {
+    "environment": "PostgreSQL WASM PGlite local; não comprova produção"
+  },
+  "tables": [
+    {
+      "name": "perfis",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "default": "'Meu espaço'::text"
+        },
+        {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "perfis_nome_check",
+          "type": "c",
+          "definition": "CHECK (((char_length(btrim(nome)) >= 1) AND (char_length(btrim(nome)) <= 100)))",
+          "columns": [
+            "nome"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "perfis_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "perfis_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": "users",
+          "referencedSchema": "auth",
+          "referencedColumns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "colecoes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "proprietario_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "auth.uid()"
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "colecoes_nome_check",
+          "type": "c",
+          "definition": "CHECK (((char_length(btrim(nome)) >= 1) AND (char_length(btrim(nome)) <= 100)))",
+          "columns": [
+            "nome"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "colecoes_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "colecoes_id_proprietario_id_key",
+          "type": "u",
+          "definition": "UNIQUE (id, proprietario_id)",
+          "columns": [
+            "id",
+            "proprietario_id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "colecoes_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (proprietario_id) REFERENCES perfis(id) ON DELETE CASCADE",
+          "columns": [
+            "proprietario_id"
+          ],
+          "referencedTable": "perfis",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "videos",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "proprietario_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "auth.uid()"
+        },
+        {
+          "name": "youtube_id",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "titulo",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "autor",
+          "type": "text",
+          "nullable": false,
+          "default": "''::text"
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "nullable": false,
+          "default": "''::text"
+        },
+        {
+          "name": "colecao_id",
+          "type": "uuid",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "favorito",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "duracao_segundos",
+          "type": "integer",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "busca",
+          "type": "tsvector",
+          "nullable": true,
+          "default": "to_tsvector('portuguese'::regconfig, ((((titulo || ' '::text) || autor) || ' '::text) || descricao))"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "videos_youtube_id_check",
+          "type": "c",
+          "definition": "CHECK ((youtube_id ~ '^[A-Za-z0-9_-]{11}$'::text))",
+          "columns": [
+            "youtube_id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_titulo_check",
+          "type": "c",
+          "definition": "CHECK (((char_length(btrim(titulo)) >= 1) AND (char_length(btrim(titulo)) <= 300)))",
+          "columns": [
+            "titulo"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_autor_check",
+          "type": "c",
+          "definition": "CHECK ((char_length(autor) <= 300))",
+          "columns": [
+            "autor"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_descricao_check",
+          "type": "c",
+          "definition": "CHECK ((char_length(descricao) <= 10000))",
+          "columns": [
+            "descricao"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_duracao_segundos_check",
+          "type": "c",
+          "definition": "CHECK ((duracao_segundos >= 0))",
+          "columns": [
+            "duracao_segundos"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_id_proprietario_id_key",
+          "type": "u",
+          "definition": "UNIQUE (id, proprietario_id)",
+          "columns": [
+            "id",
+            "proprietario_id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_proprietario_id_youtube_id_key",
+          "type": "u",
+          "definition": "UNIQUE (proprietario_id, youtube_id)",
+          "columns": [
+            "proprietario_id",
+            "youtube_id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "videos_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (proprietario_id) REFERENCES perfis(id) ON DELETE CASCADE",
+          "columns": [
+            "proprietario_id"
+          ],
+          "referencedTable": "perfis",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "videos_colecao_id_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (colecao_id, proprietario_id) REFERENCES colecoes(id, proprietario_id) ON DELETE SET NULL (colecao_id)",
+          "columns": [
+            "colecao_id",
+            "proprietario_id"
+          ],
+          "referencedTable": "colecoes",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id",
+            "proprietario_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "historico",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "proprietario_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "auth.uid()"
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "posicao_segundos",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "assistido_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "historico_posicao_segundos_check",
+          "type": "c",
+          "definition": "CHECK ((posicao_segundos >= 0))",
+          "columns": [
+            "posicao_segundos"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "historico_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "historico_video_id_proprietario_id_key",
+          "type": "u",
+          "definition": "UNIQUE (video_id, proprietario_id)",
+          "columns": [
+            "video_id",
+            "proprietario_id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "historico_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (proprietario_id) REFERENCES perfis(id) ON DELETE CASCADE",
+          "columns": [
+            "proprietario_id"
+          ],
+          "referencedTable": "perfis",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "historico_video_id_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (video_id, proprietario_id) REFERENCES videos(id, proprietario_id) ON DELETE CASCADE",
+          "columns": [
+            "video_id",
+            "proprietario_id"
+          ],
+          "referencedTable": "videos",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id",
+            "proprietario_id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "anotacoes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "proprietario_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "auth.uid()"
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "segundo",
+          "type": "integer",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "conteudo",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "favorito",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "busca",
+          "type": "tsvector",
+          "nullable": true,
+          "default": "to_tsvector('portuguese'::regconfig, conteudo)"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "anotacoes_segundo_check",
+          "type": "c",
+          "definition": "CHECK ((segundo >= 0))",
+          "columns": [
+            "segundo"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "anotacoes_conteudo_check",
+          "type": "c",
+          "definition": "CHECK (((char_length(btrim(conteudo)) >= 1) AND (char_length(btrim(conteudo)) <= 20000)))",
+          "columns": [
+            "conteudo"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "anotacoes_pkey",
+          "type": "p",
+          "definition": "PRIMARY KEY (id)",
+          "columns": [
+            "id"
+          ],
+          "referencedTable": null,
+          "referencedSchema": null,
+          "referencedColumns": []
+        },
+        {
+          "name": "anotacoes_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (proprietario_id) REFERENCES perfis(id) ON DELETE CASCADE",
+          "columns": [
+            "proprietario_id"
+          ],
+          "referencedTable": "perfis",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id"
+          ]
+        },
+        {
+          "name": "anotacoes_video_id_proprietario_id_fkey",
+          "type": "f",
+          "definition": "FOREIGN KEY (video_id, proprietario_id) REFERENCES videos(id, proprietario_id) ON DELETE CASCADE",
+          "columns": [
+            "video_id",
+            "proprietario_id"
+          ],
+          "referencedTable": "videos",
+          "referencedSchema": "public",
+          "referencedColumns": [
+            "id",
+            "proprietario_id"
+          ]
+        }
+      ]
+    }
+  ]
+}

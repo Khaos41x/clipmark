@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03T02:31:46.221Z",
+  "environment": "PGlite PostgreSQL local com Auth simulado; produção pendente",
+  "checks": [
+    "FTS retorna vídeo e nota reais",
+    "Usuário B não lê dados de A nas cinco tabelas",
+    "Pesquisa respeita RLS",
+    "Atualização e exclusão de terceiros bloqueadas",
+    "FK composta bloqueia nota em vídeo alheio",
+    "RLS bloqueia inserção em nome de terceiros",
+    "FK composta bloqueia coleção alheia",
+    "RLS bloqueia transferência de propriedade",
+    "Timestamp negativo rejeitado",
+    "Vídeo duplicado por proprietário rejeitado",
+    "Excluir coleção preserva vídeo",
+    "Excluir vídeo remove notas e histórico",
+    "Anônimo sem acesso às tabelas privadas"
+  ]
+}
