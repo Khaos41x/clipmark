@@ -1,5 +1,11 @@
 # Extensão ClipMark
 
+Versão 0.2.0 — capture e escreva. Ao começar uma nota, o vídeo pausa e o instante fica fixado. Ctrl+Enter salva e continua apenas se o ClipMark fez a pausa e o contexto permanece válido. “Só salvar” preserva a pausa. O rascunho sobrevive a falhas, trocas de vídeo e reabertura, neste navegador e separado por conta. Rascunhos recuperados não retomam automaticamente a reprodução.
+
+O painel acompanha a aba e a navegação do YouTube por eventos. O editor fica na parte inferior e a lista possui rolagem própria. Markdown aceita títulos, listas, checklists, citações, links e código, com preview seguro. Conta, tema e privacidade ficam no ícone de configurações.
+
+Para atualizar: extraia o novo ZIP na mesma pasta da extensão instalada e clique no botão de recarregar do ClipMark em chrome://extensions. Recarregue também as abas abertas do YouTube. O ID e a sessão são preservados quando a instalação usa a chave pública deste manifesto.
+
 WXT + Manifest V3. Usa o mesmo Supabase do hub com autenticação independente. Não é publicada na Chrome Web Store.
 
 ## Instalação local
@@ -27,4 +33,4 @@ Versão 0.1.1: ID fixo `edfkhdiinlhnbfikhdkidkbkcdalcjbf`. Ao atualizar uma inst
 
 ## Build
 
-Na pasta `extension`, execute `npm ci --legacy-peer-deps`, `npm run typecheck` e `npm run build`. A saída fica em `.output/chrome-mv3`. Não é necessário npm workspaces.
+Instale as dependências na raiz e em `extension` com `npm ci --legacy-peer-deps`. Na pasta `extension`, execute `npm run typecheck`, `npm run lint` e `npm run build`. A saída fica em `.output/chrome-mv3`. Editor, renderização e controle de captura compartilham módulos TypeScript em `shared/`, sem workspaces. Marked e DOMPurify são as duas dependências novas, para parsing e sanitização.

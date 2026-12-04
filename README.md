@@ -2,6 +2,8 @@
 
 Keep what matters. Memória pessoal de vídeos e anotações por timestamp.
 
+Versão 0.2.0: o início da escrita pausa o vídeo e fixa o timestamp. Ctrl+Enter salva e continua com retomada condicional; “Só salvar” mantém a pausa. Rascunhos locais são separados por conta e vídeo e preservados após falhas. Editor Markdown compartilhado, com barra de formatação, preview e sanitização, sem alteração do schema. A extensão acompanha o contexto por eventos e mantém o composer acessível abaixo da lista rolável.
+
 Hub publicado: https://clipmark-e70.pages.dev
 
 Repositório privado: https://github.com/Khaos41x/clipmark

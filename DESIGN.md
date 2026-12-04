@@ -1,2 +1,4 @@
 # Identidade ClipMark
 Modo Operate. Referências aprovadas: Raycast, Apple, Spotlight, Linear. Sidebar compacta, conteúdo legível, pesquisa central e painel de estudo dividido. Geist e Geist Mono localmente hospedadas. Carbon #111112, Graphite #242426, Silver #86868B, Cloud #F5F5F7, Pure #FFFFFF, azul funcional #007AFF. Sem gradientes, blur ou decoração. Bordas discretas, foco visível e movimento reduzido. Temas via variáveis CSS e preferência persistida.
+
+Escrita 0.2: instante fixado ao iniciar, pausa com propriedade explícita e retomada conservadora. Notas com hierarquia Markdown e conteúdo sanitizado; toolbar compacta com opções secundárias. Extensão: cabeçalho 48px, contexto compacto, lista como área principal de rolagem e composer inferior. Conta e consentimento em configurações acessíveis. Scrollbars finas e tematizadas. Sidebar do hub estável e condensada em telas estreitas; estudo se adapta à redução da janela.

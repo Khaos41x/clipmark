@@ -1,5 +1,7 @@
 # ClipMark
 
+Entrega 0.2.0: consulte RELATORIO-0.2.0.md para captura com pausa, Markdown, redesign da extensão, resultados e limites desta rodada. Para atualizar a extensão, extraia o novo ZIP na mesma pasta e recarregue ClipMark em chrome://extensions; recarregue também o YouTube. Documentação acadêmica preservada.
+
 Aplicação: https://clipmark-e70.pages.dev
 
 Código privado: https://github.com/Khaos41x/clipmark

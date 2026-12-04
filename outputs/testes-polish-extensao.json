@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04T02:58:06.980Z",
+  "method": "Extensão real no Chromium, player YouTube real, banco e sessão controlados apenas no teste. Painel como página de extensão; seleção de aba fixada pelo harness, sem dados pessoais.",
+  "checks": [
+    "Detecção inicial de vídeo real do YouTube sem botão Atualizar",
+    "Vídeo real pausado ao escrever; timestamp 00:23 preservado durante escrita",
+    "Salvar e continuar grava Markdown no instante inicial e retoma vídeo real",
+    "Vídeo previamente pausado permanece pausado após salvar",
+    "Falha de sincronização conserva rascunho completo após reabrir painel",
+    "Menus: favorito, edição Markdown e checklist renderizado",
+    "Exclusão exige confirmação e atualiza lista",
+    "Conta e privacidade acessíveis; consentimento explícito preservado",
+    "Layouts 320, 360 e 480 em ambos os temas: sem overflow e composer visível",
+    "Lista longa tem rolagem própria; composer continua acessível",
+    "Troca real de aba detecta outro vídeo, conserva rascunho original e não pausa o novo vídeo",
+    "Retorno à aba original restaura o rascunho no contexto correto",
+    "Transição SPA controlada bloqueia captura de contexto antigo; navegação SPA real não concluída por ausência de links no YouTube"
+  ]
+}

@@ -48,3 +48,10 @@
 - Regra de negócio 8 atualizada para histórico automático já implementado, opcional, com consentimento, restrito ao YouTube e com desativação/exclusão. DOCX e PDF finais em oito páginas renderizadas e inspecionadas. Capa provisória, tabelas, DER nativo e SQL preservados; SQL idêntico à migration. Relatório verificacao-documental-final.json.
 - Instalação automatizada da extensão no Chrome foi bloqueada pela política de URL do navegador. Não contornar. Solicitado ao usuário somente carregar o pacote pronto e realizar login pessoal para concluir a validação real.
 - Nenhuma exclusão dos temporários foi tentada nesta correção. BYOK e importação de histórico permanecem fora do escopo obrigatório.
+
+## UX e Markdown — 0.2.0
+
+- Publicado no Pages existente. Captura com pausa, timestamp fixo, retomada por lease e rascunhos locais por conta/vídeo. Markdown seguro com Marked/DOMPurify; editor e núcleo de captura compartilhados em shared/. Extensão com detecção por eventos e composer inferior. Sem alteração de schema, Auth, RLS ou documentos acadêmicos.
+- Build/typecheck/lint TypeScript dos dois projetos passaram. Unitários 13; Playwright hub 12; extensão com YouTube real e backend controlado 13 verificações; OAuth extensão controlado 5. Inspeção visual dos temas e larguras realizada. Smoke em Chromium confirmou site publicado.
+- Limites detalhados em outputs/RELATORIO-0.2.0.md: painel nativo manual, navegação SPA real não concluída por ausência de links, transição protegida validada com evento controlado; nova sincronização real entre navegadores e login pessoal Google não repetidos. Não confundir backend controlado com validação de produção.
+- Rollback pre-polish-0.1.1. Temporários protegidos preservados; diretório outputs/clipmark-entrega/ já existente e não rastreado não foi alterado.

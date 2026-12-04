@@ -1,1 +1,23 @@
-{"name":"clipmark-extension","version":"0.1.1","private":true,"type":"module","scripts":{"dev":"wxt","build":"wxt build","typecheck":"wxt prepare && tsc --noEmit","postinstall":"wxt prepare"},"dependencies":{"@supabase/supabase-js":"^2.120.0","@fontsource/geist":"^5.2.8"},"devDependencies":{"typescript":"~5.9.3","wxt":"^0.21.5"}}
+{
+  "name": "clipmark-extension",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch"
+  },
+  "dependencies": {
+    "@fontsource/geist": "^5.2.8",
+    "@supabase/supabase-js": "^2.120.0",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "wxt": "^0.21.5"
+  }
+}
