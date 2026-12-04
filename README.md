@@ -2,17 +2,19 @@
 
 **Keep what matters.** Memória pessoal para vídeos, anotações Markdown e momentos do YouTube.
 
-**[Abrir aplicação](https://clipmark-e70.pages.dev)** · **[PDF do trabalho](outputs/clipmark-documentacao-academica.pdf)** · **[Baixar entrega acadêmica](https://github.com/Khaos41x/clipmark/raw/refs/heads/main/outputs/clipmark-academico.zip)**
+**[Abrir aplicação](https://clipmark-e70.pages.dev)** · **[PDF do trabalho](outputs/Entrega-Final/ClipMark.pdf)** · **[Baixar entrega acadêmica](https://github.com/Khaos41x/clipmark/raw/refs/heads/main/outputs/Entrega-Final/ClipMark-Entrega.zip)**
+
+Documentação revisada em 04/12/2026: **[Google Docs](https://docs.google.com/document/d/1UEGurMIVl_NuXxg6__3q6r2YiEMtS9RAGHPPB4CGtpc/edit)** · **[Conferência acadêmica](outputs/Entrega-Final/Conferencia.md)**.
 
 ## Material para avaliação
 
 | Arquivo | Conteúdo |
 |---|---|
-| [PDF](outputs/clipmark-documentacao-academica.pdf) | Apresentação, minimundo, regras, DER, dicionário e modelo físico |
-| [DOCX editável](outputs/clipmark-documentacao-academica.docx) | Mesmo trabalho editável, com integrantes, turma e professor identificados |
-| [DER em imagem](outputs/der-logico.png) | Diagrama lógico para consulta rápida |
-| [DER nativo brModelo](outputs/der-logico.brM3) | Modelo editável no brModelo |
-| [SQL integral](outputs/modelo-fisico-completo.sql) | Schema PostgreSQL, índices, constraints e políticas RLS |
+| [PDF](outputs/Entrega-Final/ClipMark.pdf) | Apresentação, minimundo, regras, DER, dicionário e modelo físico |
+| [DOCX editável](outputs/Entrega-Final/ClipMark.docx) | Mesmo trabalho editável, com integrantes, turma e professor identificados |
+| [DER em imagem](outputs/Entrega-Final/DER.png) | Diagrama lógico para consulta rápida |
+| [DER nativo brModelo](outputs/Entrega-Final/DER.brM3) | Modelo editável no brModelo |
+| [SQL integral](outputs/Entrega-Final/Banco.sql) | Schema PostgreSQL, índices, constraints e políticas RLS |
 | [Migration versionada](supabase/migrations/202612020001_initial.sql) | Fonte de verdade do banco de dados |
 | [Resultados e limites da versão](outputs/RELATORIO-0.2.0.md) | Validação realizada e limitações conhecidas |
 

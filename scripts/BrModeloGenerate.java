@@ -18,7 +18,8 @@ public class BrModeloGenerate {
   static Map<String,Campo> fields = new LinkedHashMap<>();
   static Map<String,Constraint> constraints = new LinkedHashMap<>();
   static Map<String,String> types = new LinkedHashMap<>();
-  static int canvasHeight = 1780;
+  static int canvasHeight = 1470;
+  static Map<String,LogicoLinha> lines = new LinkedHashMap<>();
   static Editor editor;
   static DiagramaLogico diagram;
   static String decode(String text) { return new String(Base64.getDecoder().decode(text), StandardCharsets.UTF_8); }
@@ -36,19 +37,19 @@ public class BrModeloGenerate {
   }
   static int[] position(String table) {
     return switch(table) {
-      case "auth.users" -> new int[]{45,160,620};
-      case "perfis" -> new int[]{45,440,620};
-      case "colecoes" -> new int[]{45,790,620};
-      case "videos" -> new int[]{830,160,650};
-      case "historico" -> new int[]{830,900,650};
-      case "anotacoes" -> new int[]{1630,160,630};
-      default -> new int[]{45,160,620};
+      case "auth.users" -> new int[]{30,780,610};
+      case "perfis" -> new int[]{30,350,610};
+      case "colecoes" -> new int[]{800,100,610};
+      case "videos" -> new int[]{1600,100,670};
+      case "historico" -> new int[]{800,550,610};
+      case "anotacoes" -> new int[]{800,1000,610};
+      default -> throw new IllegalArgumentException(table);
     };
   }
 
   static void table(String[] r) {
     String name=r[1]; Tabela t=new Tabela(diagram);t.setTexto(name);
-    t.setFont(new Font("Arial",Font.PLAIN,18));t.setGradiente(false);t.setAlfa(0f);
+    t.setFont(new Font("Arial",Font.PLAIN,26));t.setGradiente(false);t.setAlfa(0f);
     t.setMostrarConstraints(false);t.setAutosize(false);
     int[] p=position(name); t.SetBounds(p[0],p[1],p[2],100);tables.put(name,t);
   }
@@ -66,7 +67,7 @@ public class BrModeloGenerate {
     k.setNome(name);k.setNomeada(true);k.setDicionario(r[5]);
     for(String col:r[4].split(",")) {
       Campo c=fields.get(table+"."+col);k.Add(c,null);
-      if(kind.equals("p"))c.SetKey(true);else c.SetUnique(true);
+      if(kind.equals("p"))c.SetKey(true);else if(r[4].split(",").length==1)c.SetUnique(true);
     }
     constraints.put(name,k);
   }
@@ -91,18 +92,21 @@ public class BrModeloGenerate {
     else if(table.equals("anotacoes") && target.equals("videos")){pa=new Point(cp[0],cp[1]+190);pb=new Point(pp[0]+pp[2],pp[1]+190);}
     else {pa=new Point(cp[0],cp[1]+70);pb=new Point(pp[0]+pp[2],pp[1]+70);}
     Point[] route;
-    if(table.equals("anotacoes") && target.equals("perfis")) route=new Point[]{new Point(1900,160),new Point(1900,130),new Point(710,130),new Point(710,460),new Point(665,460)};
-    else if(table.equals("videos") && target.equals("perfis")) route=new Point[]{new Point(830,350),new Point(740,350),new Point(740,520),new Point(665,520)};
-    else if(table.equals("videos") && target.equals("colecoes")) route=new Point[]{new Point(830,550),new Point(780,550),new Point(780,860),new Point(665,860)};
-    else if(table.equals("historico") && target.equals("perfis")) route=new Point[]{new Point(830,1000),new Point(710,1000),new Point(710,565),new Point(665,565)};
-    else route=new Point[]{pa,pb};
+    if(target.equals("auth.users")) route=new Point[]{new Point(330,child.getTopHeight()),new Point(330,780)};
+    else if(table.equals("colecoes")) route=new Point[]{new Point(800,200),new Point(680,200),new Point(680,400),new Point(640,400)};
+    else if(table.equals("videos")&&target.equals("perfis")) route=new Point[]{new Point(1900,100),new Point(1900,40),new Point(300,40),new Point(300,350)};
+    else if(table.equals("videos")) route=new Point[]{new Point(1600,210),new Point(1410,210)};
+    else if(table.equals("historico")&&target.equals("perfis")) route=new Point[]{new Point(800,650),new Point(720,650),new Point(720,470),new Point(640,470)};
+    else if(table.equals("historico")) route=new Point[]{new Point(1410,650),new Point(1500,650),new Point(1500,450),new Point(1600,450)};
+    else if(target.equals("perfis")) route=new Point[]{new Point(800,1100),new Point(680,1100),new Point(680,510),new Point(640,510)};
+    else route=new Point[]{new Point(1410,1100),new Point(1540,1100),new Point(1540,540),new Point(1600,540)};
     line.setInteligente(false);
     line.Inicie(route.length-2,route[0],route[route.length-1]);
     line.getPontaA().LigarA(child);line.getPontaB().LigarA(parent);
     for(int i=0;i<route.length;i++)line.getPontos().get(i).setCentro(route[i]);
     line.OrganizeLinha();line.reSetBounds();line.PrepareCardinalidade();
     line.getCardA().setCard(r[8].equals("true")?1:3);line.getCardB().setCard(r[7].equals("true")?1:0);
-    line.getCardA().setPapel("");line.getCardB().setPapel("");
+    line.getCardA().setPapel("");line.getCardB().setPapel("");lines.put(name,line);
     Constraint k=new Constraint(child);k.setTipo(Constraint.CONSTRAINT_TIPO.tpFK);k.setNome(name);k.setNomeada(true);
     for(int i=0;i<columns.length;i++) {
       Campo dest=fields.get(table+"."+columns[i]),orig=fields.get(target+"."+targets[i]);
@@ -111,7 +115,7 @@ public class BrModeloGenerate {
     k.setDicionario(r[6]);constraints.put(name,k);
   }
   static void render(Diagrama d,Path output) throws Exception {
-    int width=2320,height=canvasHeight,scale=2;
+    int width=2320,height=canvasHeight,scale=3;
     BufferedImage image=new BufferedImage(width*scale,height*scale,BufferedImage.TYPE_INT_RGB);
     Graphics2D g=image.createGraphics();g.setColor(Color.WHITE);g.fillRect(0,0,image.getWidth(),image.getHeight());
     g.scale(scale,scale);d.ExternalPaint(g);g.dispose();ImageIO.write(image,"png",output.toFile());
@@ -119,21 +123,39 @@ public class BrModeloGenerate {
   public static void main(String[] args) throws Exception {
     if(args.length<2)throw new IllegalArgumentException("input.tsv output-prefix");
     java.util.List<String[]> rows=new ArrayList<>();for(String line:Files.readAllLines(Path.of(args[0]),StandardCharsets.UTF_8))if(!line.isBlank())rows.add(split(line));
+    Editor previousEditor=new Editor();javax.swing.JMenu pm=new javax.swing.JMenu();pm.add(new javax.swing.JMenuItem());pm.add(new javax.swing.JMenuItem());previousEditor.setMenuRecente(pm);
+    if(Diagrama.LoadFromFile(new File("C:/Users/2ln0g0tt7bkehifl/Documents/Codex/2026-12-02/clipmark-miss-o-de-desenvolvimento-desenvolva/outputs/der-logico.brM3"),previousEditor)==null)throw new IllegalStateException("Arquivo nativo anterior inválido");
     editor=new Editor();diagram=new DiagramaLogico(editor);diagram.setNome("ClipMark — DER lógico");editor.diagramaAtual=diagram;
-    diagram.setFont(new Font("Arial",Font.PLAIN,18));
+    diagram.setFont(new Font("Arial",Font.PLAIN,26));
     diagram.isCarregando=true;
     for(String[] r:rows)if(r[0].equals("T"))table(r);
     for(String[] r:rows)if(r[0].equals("C"))column(r);
-    for(Tabela t:tables.values()) {int[] p=position(t.getTexto());t.SetBounds(p[0],p[1],p[2],46+33*t.getCampos().size());t.Reenquadre();}
+    for(Tabela t:tables.values()) {int[] p=position(t.getTexto());t.SetBounds(p[0],p[1],p[2],52+40*t.getCampos().size());t.Reenquadre();}
     for(String[] r:rows)if(r[0].equals("K"))key(r);
     for(String[] r:rows)if(r[0].equals("F"))foreignKey(r);
     // Constraint.Add copies the referenced type. Restore destination nullability from the catalog.
     for(Map.Entry<String,String> entry:types.entrySet())fields.get(entry.getKey()).setTipo(entry.getValue());
-    text("CLIPMARK  |  DER LÓGICO",45,25,2100,60,30);
-    text("PostgreSQL • 5 entidades de domínio • identidade externa Supabase Auth",45,85,2100,45,20);
-    text("LEGENDA\nPK: chave primária; FK: chave estrangeira. NULL: opcional.\nAs FKs compostas preservam a propriedade dos dados.\nCardinalidades nas extremidades: quantidade de registros.\nAuth é externo; não armazena senhas nas tabelas da aplicação.\nCHECK, UNIQUE, índices, DEFAULT e RLS: SQL e dicionário.",1630,900,630,230,18);
-    canvasHeight=1420;
-    text("Fonte: catálogo PostgreSQL aplicado e validado localmente. Estrutura e chaves verificadas após reabrir no brModelo oficial.",45,1330,2200,60,18);
+    for(Campo c:fields.values())c.SetUnique(false);
+    for(String[] row:rows)if(row[0].equals("F")){
+      LogicoLinha line=lines.get(row[2]);
+      line.getCardA().setCard(line.getCardA().StringToCard(row[8].equals("true")?"(0,1)":"(0,n)"));
+      line.getCardB().setCard(line.getCardB().StringToCard(row[7].equals("true")?"(0,1)":"(1,1)"));
+      line.getCardA().setFont(new Font("Arial",Font.PLAIN,26));line.getCardB().setFont(new Font("Arial",Font.PLAIN,26));
+      int[] a,b;
+      if(row[4].equals("auth.users")){a=new int[]{260,550};b=new int[]{260,750};}
+      else if(row[1].equals("colecoes")){a=new int[]{745,180};b=new int[]{695,380};}
+      else if(row[1].equals("videos")&&row[4].equals("perfis")){a=new int[]{1840,75};b=new int[]{350,320};}
+      else if(row[1].equals("videos")){a=new int[]{1550,190};b=new int[]{1460,190};}
+      else if(row[1].equals("historico")&&row[4].equals("perfis")){a=new int[]{745,630};b=new int[]{690,450};}
+      else if(row[1].equals("historico")){a=new int[]{1460,630};b=new int[]{1550,430};}
+      else if(row[4].equals("perfis")){a=new int[]{745,1080};b=new int[]{690,535};}
+      else {a=new int[]{1460,1080};b=new int[]{1550,565};}
+      line.getCardA().setMovimentacaoManual(true);line.getCardB().setMovimentacaoManual(true);
+      line.getCardA().SetBounds(a[0]-45,a[1]-15,90,40);line.getCardB().SetBounds(b[0]-45,b[1]-15,90,40);
+
+    }
+    for(Map.Entry<String,String> entry:types.entrySet())fields.get(entry.getKey()).setTipo(entry.getValue());
+    text("LEGENDA E RESTRIÇÕES\nPK: chave primária. FK: chave estrangeira.\nNULL: opcional; NOT NULL: obrigatório.\ntimestamptz: timestamp with time zone.\n\nUNIQUE (grupos, não colunas isoladas):\ncolecoes: (id, proprietario_id)\nvideos: (id, proprietario_id) e\n   (proprietario_id, youtube_id)\nhistorico: (video_id, proprietario_id)\n\nFKs compostas incluem proprietario_id.\nDetalhamento: dicionário e SQL integral.\n\nauth.users é dependência externa.\nO trigger novo_usuario cria o perfil.\nA FK admite 0..1 perfil por identidade.",1600,800,670,620,24);
     diagram.isCarregando=false;
     Path prefix=Path.of(args[1]);Files.createDirectories(prefix.toAbsolutePath().getParent());
     Path nativePath=Path.of(args[1]+".brM3");
@@ -167,8 +189,11 @@ public class BrModeloGenerate {
         for(int i=0;i<refs.length;i++)if(!refs[i].equals(k.getCamposDeOrigem().get(i).getTexto()) || !r[4].equals(k.getCamposDeOrigem().get(i).getTabela().getTexto()))throw new IllegalStateException("Referenced key mismatch: "+r[2]);
       }
     }
+    for(FormaElementar f:reopened.getListaDeItens())if(f instanceof Tabela t)for(Campo c:t.getCampos())if(c.isUnique())throw new IllegalStateException("UNIQUE individual indevido: "+c.getTexto());
+    StringBuilder cards=new StringBuilder();for(FormaElementar f:reopened.getListaDeItens())if(f instanceof LogicoLinha l)cards.append(l.getCardA().CardToString()).append(" / ").append(l.getCardB().CardToString()).append("\n");
+    Files.writeString(Path.of(args[1]+"-cardinalidades.txt"),cards.toString());
     render(reopened,Path.of(args[1]+".png"));
-    Files.writeString(Path.of(args[1]+"-verificacao.txt"),"brModelo oficial 3.3.2 — round-trip pelo Diagrama.LoadFromFile aprovado.\nTabelas representadas: "+tableCount+" (inclui auth.users externo).\nColunas: "+columnCount+". FKs: "+fkCount+".\nNomes/tipos/nulabilidade e colunas de PK/UNIQUE/FK comparados após reabertura com o catálogo.\nPNG de alta resolução (escala 2), renderizado pelo próprio brModelo.\n",StandardCharsets.UTF_8);
+    Files.writeString(Path.of(args[1]+"-verificacao.txt"),"brModelo oficial 3.3.2 — round-trip pelo Diagrama.LoadFromFile aprovado.\nTabelas representadas: "+tableCount+" (inclui auth.users externo).\nColunas: "+columnCount+". FKs: "+fkCount+".\nNomes/tipos/nulabilidade e colunas de PK/UNIQUE/FK comparados após reabertura com o catálogo.\nPNG de alta resolução (escala 3), renderizado pelo próprio brModelo.\n",StandardCharsets.UTF_8);
     System.out.println("Native round-trip OK: "+tableCount+" tables, "+columnCount+" columns, "+fkCount+" FKs");System.exit(0);
   }
 }
