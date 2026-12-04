@@ -9,7 +9,7 @@
 | Arquivo | Conteúdo |
 |---|---|
 | [PDF](outputs/clipmark-documentacao-academica.pdf) | Apresentação, minimundo, regras, DER, dicionário e modelo físico |
-| [DOCX editável](outputs/clipmark-documentacao-academica.docx) | Mesmo trabalho, com campos provisórios de identificação na capa |
+| [DOCX editável](outputs/clipmark-documentacao-academica.docx) | Mesmo trabalho editável, com integrantes, turma e professor identificados |
 | [DER em imagem](outputs/der-logico.png) | Diagrama lógico para consulta rápida |
 | [DER nativo brModelo](outputs/der-logico.brM3) | Modelo editável no brModelo |
 | [SQL integral](outputs/modelo-fisico-completo.sql) | Schema PostgreSQL, índices, constraints e políticas RLS |

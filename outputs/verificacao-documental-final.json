@@ -1,7 +1,7 @@
 {
   "paginas": 8,
-  "alteracao_documental": "Regra 8 atualizada e link clicável do GitHub incluído na capa. Tabelas, DER e SQL preservados.",
-  "capa": "Campos provisórios preservados",
+  "alteracao_documental": "Capa preenchida conforme dados fornecidos; link GitHub preservado; DER incorporado com orientação paisagem explícita e dimensão ajustada.",
+  "capa": "CEMI; turma 1ºA; professor Ulisses; Pedro Henrique Soares Sales, Vinicius Daniel Araújo e Daniel Henrique Sales de Azevedo",
   "inspecao_visual": "Todas as oito páginas inspecionadas após renderização final",
   "texto_selecionavel": true,
   "der": "A3 paisagem; arquivo nativo intacto, previamente validado pelo brModelo oficial",
@@ -11,5 +11,5 @@
   },
   "consistencia": "Dicionário intacto e SQL idêntico à migration; schema não alterado nesta correção",
   "github": "https://github.com/Khaos41x/clipmark",
-  "verificacao_final": "8 páginas renderizadas e inspecionadas. Páginas 2–8 com texto idêntico ao PDF anterior; hyperlink verificado no PDF."
+  "verificacao_final": "8 páginas. Capa e DER inspecionados; tabelas e texto das demais páginas preservados; hyperlink PDF validado."
 }
