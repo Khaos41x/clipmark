@@ -8,3 +8,11 @@ test-results/
 *.tsbuildinfo
 extension/.wxt/
 extension/.output/
+
+# Local project notes
+/PLAN.md
+/PROGRESS.md
+/PRODUCT.md
+/DESIGN.md
+/outputs/clipmark-entrega/
+/outputs/clipmark-extensao-chrome/

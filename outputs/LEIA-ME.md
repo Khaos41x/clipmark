@@ -4,7 +4,7 @@ Entrega 0.2.0: consulte RELATORIO-0.2.0.md para captura com pausa, Markdown, red
 
 Aplicação: https://clipmark-e70.pages.dev
 
-Código privado: https://github.com/Khaos41x/clipmark
+Código público: https://github.com/Khaos41x/clipmark
 
 ## Arquivos acadêmicos
 

@@ -1,58 +1,66 @@
 # ClipMark
 
-Keep what matters. Memória pessoal de vídeos e anotações por timestamp.
+**Keep what matters.** Memória pessoal para vídeos, anotações Markdown e momentos do YouTube.
 
-Versão 0.2.0: o início da escrita pausa o vídeo e fixa o timestamp. Ctrl+Enter salva e continua com retomada condicional; “Só salvar” mantém a pausa. Rascunhos locais são separados por conta e vídeo e preservados após falhas. Editor Markdown compartilhado, com barra de formatação, preview e sanitização, sem alteração do schema. A extensão acompanha o contexto por eventos e mantém o composer acessível abaixo da lista rolável.
+**[Abrir aplicação](https://clipmark-e70.pages.dev)** · **[PDF do trabalho](outputs/clipmark-documentacao-academica.pdf)** · **[Baixar entrega acadêmica](https://github.com/Khaos41x/clipmark/raw/refs/heads/main/outputs/clipmark-academico.zip)**
 
-Hub publicado: https://clipmark-e70.pages.dev
+## Material para avaliação
 
-Repositório privado: https://github.com/Khaos41x/clipmark
+| Arquivo | Conteúdo |
+|---|---|
+| [PDF](outputs/clipmark-documentacao-academica.pdf) | Apresentação, minimundo, regras, DER, dicionário e modelo físico |
+| [DOCX editável](outputs/clipmark-documentacao-academica.docx) | Mesmo trabalho, com campos provisórios de identificação na capa |
+| [DER em imagem](outputs/der-logico.png) | Diagrama lógico para consulta rápida |
+| [DER nativo brModelo](outputs/der-logico.brM3) | Modelo editável no brModelo |
+| [SQL integral](outputs/modelo-fisico-completo.sql) | Schema PostgreSQL, índices, constraints e políticas RLS |
+| [Migration versionada](supabase/migrations/202612020001_initial.sql) | Fonte de verdade do banco de dados |
+| [Resultados e limites da versão](outputs/RELATORIO-0.2.0.md) | Validação realizada e limitações conhecidas |
 
-## Desenvolvimento
+O banco usa Supabase Auth e PostgreSQL. Cinco tabelas de domínio: `perfis`, `colecoes`, `videos`, `historico` e `anotacoes`. As relações e o dicionário estão no PDF. RLS isola os dados de cada usuário. O SQL pode ser executado no SQL Editor de um projeto Supabase novo; não exige divulgar acesso administrativo ao banco de produção. Senhas são gerenciadas pelo Auth, fora das tabelas do domínio.
 
-Requer Node.js 22 e npm. Execute `npm ci --legacy-peer-deps`, copie `.env.example` para `.env.local`, informe a URL e a chave **publicável** do projeto Supabase exclusivo, e execute `npm run dev`.
+## Testar a aplicação
 
-No projeto Supabase novo, aplique `supabase/migrations/202612020001_initial.sql`. A migration requer a infraestrutura padrão de Auth do Supabase. Email/senha é o método inicial; confirmação de email deve permanecer ativa em produção. Cadastre a URL publicada em Auth → URL Configuration.
+1. Abra https://clipmark-e70.pages.dev e entre com Google ou uma conta de email já confirmada.
+2. Adicione uma URL de vídeo do YouTube e abra o vídeo na biblioteca.
+3. Comece uma anotação: o vídeo pausa e o timestamp fica fixado. Escreva Markdown e pressione **Ctrl+Enter** para salvar e continuar; **Só salvar** mantém a pausa.
+4. Clique no timestamp de uma nota para voltar ao momento. Organize em coleções e favoritos; use **Ctrl+K / Cmd+K** para pesquisar. Exporte as anotações em Markdown.
+5. Entre na mesma conta em outro navegador para consultar os dados sincronizados. Rascunhos ainda não salvos permanecem locais.
 
-Não coloque `service_role`, senha do banco ou chaves privadas em variáveis `VITE_`. O navegador recebe somente a chave publicável; RLS e FKs compostas protegem os dados.
+## Instalar a extensão Chrome — rápido
 
-## Utilização
+1. **[Baixe o ZIP da extensão](https://github.com/Khaos41x/clipmark/raw/refs/heads/main/outputs/clipmark-extensao-chrome.zip)** e extraia em uma pasta permanente.
+2. Abra `chrome://extensions` e ative **Modo do desenvolvedor**.
+3. Clique em **Carregar sem compactação** e selecione a pasta que contém `manifest.json`.
+4. Abra um vídeo em `www.youtube.com/watch`, recarregue a aba e clique no ícone ClipMark.
+5. Entre com a mesma conta do hub. O painel identifica o vídeo; comece a escrever para pausar e fixar o momento.
 
-1. Escolha “Continuar com Google” para entrar sem depender de SMTP, ou use uma conta por email já confirmada. A confirmação de email permanece ativa.
-2. Em “Adicionar vídeo”, cole uma URL YouTube. Se os metadados não estiverem disponíveis, informe o título.
-3. Abra o vídeo na biblioteca. Escreva no painel lateral e pressione Ctrl+Enter para registrar o momento atual.
-4. Clique no timestamp de uma nota para recuperar o momento. Exporte as notas em Markdown com links para as fontes.
-5. Organize em coleções, marque favoritos e use Ctrl+K/Cmd+K para pesquisar vídeos, notas, coleções e comandos.
-6. Entre na mesma conta em outro navegador para recuperar os dados sincronizados.
+Para atualizar, substitua os arquivos na mesma pasta, recarregue a extensão e as abas do YouTube. O ID é `edfkhdiinlhnbfikhdkidkbkcdalcjbf`. Histórico automático começa desativado; consentimento, desativação, exclusão, tema e conta ficam em **Configurações**. Não foi publicada na Chrome Web Store. [Instruções completas](extension/README.md).
 
-O histórico do hub registra a última posição por vídeo. “Limpar histórico” remove esses registros; os vídeos e as notas permanecem. Vídeos com incorporação bloqueada podem ser abertos no YouTube.
+## Executar localmente
 
-## Validação
+Requisitos: Node.js 22 e npm.
 
-- `npm run typecheck`
-- `npm run build`
-- `npm test`
-- `node scripts/check-database.mjs`: PostgreSQL local via PGlite com Auth simulado, RLS e integridade entre dois usuários.
-- `npm run test:e2e`: Chromium com API e player controlados exclusivamente no teste. Não comprova Supabase ou YouTube em produção.
+```sh
+npm ci --legacy-peer-deps
+```
 
-Os relatórios em `outputs/` distinguem testes locais de validação de produção. Não há conteúdo de demonstração embutido no aplicativo.
+Copie `.env.example` para `.env.local` e configure somente a URL e a chave publicável do seu projeto Supabase. Aplique a migration no Supabase. Configure URLs de autenticação e, para Google OAuth, o provedor Google no dashboard. Nunca coloque senha do banco, chave secreta ou `service_role` em variáveis `VITE_`.
 
-Google OAuth usa PKCE no hub e na extensão. O cliente web está no projeto Google Cloud exclusivo `clipmark-auth-202612`, em produção, com callback `https://kmjbzlzhxlnkcdopopcu.supabase.co/auth/v1/callback`. ID e segredo ficam na configuração do provedor Google do Supabase; o segredo nunca é enviado ao frontend. A extensão usa o callback exato `https://edfkhdiinlhnbfikhdkidkbkcdalcjbf.chromiumapp.org/oauth`, autorizado no Supabase. A chave pública do manifesto mantém esse ID estável. Preserve-a ao recompilar.
+```sh
+npm run dev
+npm run typecheck
+npm run lint
+npm test
+npm run test:e2e
+npm run build
+```
 
-Testes direcionados: `npx playwright test tests/oauth.spec.ts` e `node scripts/check-extension-oauth.mjs` verificam PKCE, sessão, cancelamento e rejeição de callbacks incorretos com respostas controladas. O relatório de produção distingue os acessos reais ao Google. Política pública: https://clipmark-e70.pages.dev/privacidade.html.
+Extensão: após instalar as dependências da raiz, execute `npm ci --legacy-peer-deps`, `npm run typecheck` e `npm run build` dentro de `extension/`. Saída: `extension/.output/chrome-mv3/`.
 
-## Documentação acadêmica
+## Arquitetura e validação
 
-O catálogo é extraído da migration aplicada. O DER usa classes, serializador, carregador e renderer do brModelo oficial 3.3.2. O dicionário é gerado do mesmo catálogo. O SQL integral acompanha o DOCX e o PDF. A capa contém campos provisórios explicitamente identificados.
+React, TypeScript, Vite, Tailwind, Supabase, React Router, cmdk e YouTube IFrame API no hub; WXT/Manifest V3 na extensão. Markdown com Marked e DOMPurify. Editor e captura compartilham código em `shared/`. Hospedagem Cloudflare Pages.
 
-O template e o processo documental do Excalidraw Cloud foram reutilizados sem copiar credenciais, dados pessoais ou conteúdo acadêmico específico. `scripts/prepare-document-tools.py` registra essa adaptação.
+Versão 0.2.0: build/typecheck e verificações estáticas TypeScript aprovados; 13 testes unitários; 12 testes Playwright do hub; 13 verificações da extensão com YouTube real e backend controlado; 5 verificações OAuth da extensão com respostas controladas. Os [relatórios](outputs/) distinguem testes controlados de validação em produção. Painel lateral nativo e navegação SPA completa ainda têm verificações manuais pendentes. Sem IA, transcrição ou importação de histórico nesta versão. [Privacidade](https://clipmark-e70.pages.dev/privacidade.html).
 
-## Publicação
-
-`npm run build` produz `dist/`, pronto para Cloudflare Pages. `_redirects` permite as rotas do React Router. Configure as duas variáveis publicáveis no build de produção. O projeto GitHub deve ser privado. Autenticação pessoal nos dashboards é necessária para criação dos recursos autorizados.
-
-## Estado e limites
-
-Consulte `PROGRESS.md` para o estado factual dos marcos. A extensão Chrome está em `extension/` e seu pacote para instalação local em `outputs/clipmark-extensao-chrome.zip`; veja `extension/README.md`. Não há transcrição, embeddings ou IA nesta versão. Intelligence BYOK e importação do histórico foram adiados para preservar a entrega principal. Metadados YouTube dependem da disponibilidade de oEmbed. A biblioteca é carregada por usuário na sessão; paginação será necessária para bibliotecas muito grandes.
-
-A publicação inicial foi realizada por Cloudflare Pages Direct Upload; novos commits no GitHub não fazem deploy automático. Para atualizar, execute o build com as variáveis publicáveis e envie `dist/` ao projeto Pages exclusivo.
+Rollback: tag `pre-polish-0.1.1` e deployments anteriores no Cloudflare Pages. Publicação por Direct Upload; push no GitHub não gera deploy automático.

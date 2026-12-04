@@ -1,6 +1,6 @@
 {
   "paginas": 8,
-  "alteracao_documental": "Somente regra de negócio 8; tabelas, capa e SQL preservados",
+  "alteracao_documental": "Regra 8 atualizada e link clicável do GitHub incluído na capa. Tabelas, DER e SQL preservados.",
   "capa": "Campos provisórios preservados",
   "inspecao_visual": "Todas as oito páginas inspecionadas após renderização final",
   "texto_selecionavel": true,
@@ -9,5 +9,7 @@
     "der-logico.brM3": "80fc37027f2676e5b1cfc6d4d182173b9fc51bdd134ae42740a645c1ba4b7191",
     "modelo-fisico-completo.sql": "cd5498fe2d9b10a7284e8d96e3ba8ac98eb0044899bc3c2617dbbaab51dc88fa"
   },
-  "consistencia": "Dicionário intacto e SQL idêntico à migration; schema não alterado nesta correção"
+  "consistencia": "Dicionário intacto e SQL idêntico à migration; schema não alterado nesta correção",
+  "github": "https://github.com/Khaos41x/clipmark",
+  "verificacao_final": "8 páginas renderizadas e inspecionadas. Páginas 2–8 com texto idêntico ao PDF anterior; hyperlink verificado no PDF."
 }
